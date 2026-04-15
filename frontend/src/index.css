@@ -1,0 +1,436 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+:root {
+  --saas-bg: #f4f8ff;
+  --saas-bg-alt: #eef3ff;
+  --saas-surface: #ffffff;
+  --saas-border: rgba(15, 23, 42, 0.08);
+  --saas-text: #0f172a;
+  --saas-muted: #62748f;
+  --saas-shadow-sm: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --saas-shadow-md: 0 16px 32px rgba(15, 23, 42, 0.12);
+  --saas-radius: 1rem;
+}
+
+[data-bs-theme='dark'] {
+  --saas-bg: #0f192d;
+  --saas-bg-alt: #111f37;
+  --saas-surface: #111b2d;
+  --saas-border: rgba(199, 219, 255, 0.16);
+  --saas-text: #edf4ff;
+  --saas-muted: #b8cae6;
+  --saas-shadow-sm: 0 12px 28px rgba(3, 7, 15, 0.44);
+  --saas-shadow-md: 0 18px 34px rgba(3, 7, 15, 0.55);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--saas-text);
+  background: radial-gradient(circle at 10% 8%, rgba(62, 121, 255, 0.1), transparent 24%),
+    radial-gradient(circle at 92% 15%, rgba(0, 186, 212, 0.08), transparent 26%),
+    linear-gradient(180deg, var(--saas-bg) 0%, var(--saas-bg-alt) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.app-container {
+  padding: 1rem;
+}
+
+.theme-transition,
+body,
+.card,
+.navbar,
+.table,
+.btn,
+.form-control,
+.form-select {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card {
+  border-radius: var(--saas-radius);
+  border: 1px solid var(--saas-border);
+  background: var(--saas-surface);
+  box-shadow: var(--saas-shadow-sm);
+}
+
+.card .card-title,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.01em;
+}
+
+.text-muted {
+  color: var(--saas-muted) !important;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--saas-text);
+  --bs-table-border-color: var(--saas-border);
+}
+
+.table thead th {
+  border-bottom-width: 1px;
+  color: var(--saas-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.table > :not(caption) > * > * {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--saas-muted);
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.75rem;
+  border-color: var(--saas-border);
+  background: color-mix(in srgb, var(--saas-surface) 96%, transparent);
+  color: var(--saas-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(28, 102, 255, 0.45);
+  box-shadow: 0 0 0 3px rgba(28, 102, 255, 0.12);
+}
+
+.btn {
+  border-radius: 0.72rem;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 24px rgba(13, 110, 253, 0.28);
+}
+
+.alert {
+  border-radius: 0.75rem;
+  border-width: 1px;
+}
+
+.badge {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover,
+a:focus,
+a:active {
+  text-decoration: none;
+}
+
+.saas-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.saas-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auth-shell {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #edf3ff 0%, #f7fbff 48%, #edf5ff 100%);
+}
+
+[data-bs-theme='dark'] .auth-shell {
+  background: linear-gradient(160deg, #111f36 0%, #17263f 48%, #121f35 100%);
+}
+
+[data-bs-theme='dark'] .table {
+  --bs-table-striped-bg: rgba(199, 219, 255, 0.04);
+  --bs-table-hover-bg: rgba(199, 219, 255, 0.06);
+}
+
+@media (max-width: 768px) {
+  .card {
+    border-radius: 0.9rem;
+  }
+
+  .saas-page {
+    gap: 0.75rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .table-responsive {
+    border-radius: 0.75rem;
+  }
+
+  .table {
+    font-size: 0.875rem;
+    margin-bottom: 0;
+  }
+
+  .table thead th {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .table tbody td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .btn-group-sm > .btn {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.35em 0.6em;
+  }
+}
+
+@media (max-width: 576px) {
+  .card {
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .card-body {
+    padding: 0.75rem;
+    overflow: hidden;
+  }
+
+  .saas-page {
+    gap: 0.5rem;
+    overflow: hidden;
+  }
+
+  .row {
+    margin-left: 0;
+    margin-right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .row > * {
+    padding-left: 0;
+    padding-right: 0;
+    width: 100%;
+    flex: 0 0 100%;
+  }
+
+  .col-12 {
+    width: 100% !important;
+  }
+
+  .col-sm-6 {
+    width: 50% !important;
+  }
+
+  .col-xl-3 {
+    width: 50% !important;
+  }
+
+  .col-xl-6 {
+    width: 100% !important;
+  }
+
+  .col-xl-12 {
+    width: 100% !important;
+  }
+
+  .table-responsive {
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .table {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  .table thead th {
+    padding: 0.5rem 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--bs-table-bg);
+    min-width: 60px;
+  }
+
+  .table tbody td {
+    padding: 0.5rem 0.35rem;
+    vertical-align: middle;
+    min-width: 60px;
+  }
+
+  .table td:last-child,
+  .table th:last-child {
+    position: sticky;
+    right: 0;
+    z-index: 10;
+  }
+
+  .table tbody td:last-child {
+    background: var(--bs-table-bg);
+    min-width: 80px !important;
+  }
+
+  .table thead th:last-child {
+    background: var(--bs-table-bg);
+    min-width: 80px !important;
+  }
+
+  .d-flex {
+    flex-wrap: wrap;
+  }
+
+  .justify-content-between {
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* ========== MOBILE FORCERS ========== */
+@media (max-width: 768px) {
+  body,
+  html {
+    width: 100%;
+    overflow-x: hidden !important;
+  }
+
+  #root {
+    width: 100%;
+    overflow-x: hidden;
+  }
+}
+@media (max-width: 375px) {
+  .card {
+    border-radius: 0.65rem;
+  }
+
+  .card-body {
+    padding: 0.6rem !important;
+  }
+
+  .saas-page {
+    gap: 0.35rem;
+  }
+
+  .table-responsive {
+    border-radius: 0.4rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .table {
+    font-size: 0.75rem;
+    margin: 0;
+  }
+
+  .table thead th {
+    padding: 0.4rem 0.25rem;
+    font-size: 0.65rem;
+    min-width: 50px;
+  }
+
+  .table tbody td {
+    padding: 0.4rem 0.25rem;
+    min-width: 50px;
+  }
+
+  .table tbody td:last-child {
+    min-width: 70px !important;
+  }
+
+  .table thead th:last-child {
+    min-width: 70px !important;
+  }
+
+  .btn-group-sm > .btn {
+    padding: 0.25rem 0.35rem;
+    font-size: 0.65rem;
+  }
+
+  .badge {
+    font-size: 0.65rem;
+    padding: 0.25em 0.5em;
+  }
+
+  .d-flex {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .justify-content-between {
+    justify-content: flex-start;
+    gap: 0.3rem;
+  }
+
+  h4 {
+    font-size: 1rem !important;
+  }
+
+  h5 {
+    font-size: 0.9rem !important;
+  }
+
+  small {
+    font-size: 0.7rem !important;
+  }
+}

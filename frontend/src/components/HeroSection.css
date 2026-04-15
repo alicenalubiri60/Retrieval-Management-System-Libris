@@ -1,0 +1,12 @@
+/* Hero section wrapper */
+.hero-wrapper {
+  position: relative;
+}
+
+/* Landing hero */
+.landing-hero {
+  background-color: #f5f5f5;
+  position: relative;
+  overflow: hidden;
+}
+
